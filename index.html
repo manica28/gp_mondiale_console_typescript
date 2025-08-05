@@ -1,0 +1,732 @@
+*<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>GP du Monde - Gestion des Cargaisons</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            background: #2980b9;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .produit-item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .produit-item:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .produit-info {
+            flex: 1;
+        }
+
+        .produit-nom {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .produit-details {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .cargaison-section {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .cargaison-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .cargaison-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .cargaison-aerienne {
+            border-left-color: #3498db;
+        }
+
+        .cargaison-maritime {
+            border-left-color: #1abc9c;
+        }
+
+        .cargaison-routiere {
+            border-left-color: #e67e22;
+        }
+
+        .cargaison-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cargaison-icon {
+            font-size: 2em;
+            margin-right: 15px;
+        }
+
+        .cargaison-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .cargaison-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .log-section {
+            grid-column: 1 / -1;
+            background: #2c3e50;
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            margin-bottom: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #34495e;
+        }
+
+        .log-success {
+            color: #2ecc71;
+        }
+
+        .log-error {
+            color: #e74c3c;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .cargaison-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .cargaison-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Bienvenu sur votre espace GP du Monde</h1>
+            <p>Système de Gestion des Cargaisons</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Section Création de Produits -->
+            <div class="section">
+                <h2>Création de Produits</h2>
+                <div class="form-group">
+                    <label for="typeProduit">Type de Produit</label>
+                    <select id="typeProduit">
+                        <option value="alimentaire">Alimentaire</option>
+                        <option value="chimique">Chimique</option>
+                        <option value="fragile">Fragile</option>
+                        <option value="incassable">Incassable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomProduit">Nom du Produit</label>
+                    <input type="text" id="nomProduit" placeholder="Ex: Pommes Bio">
+                </div>
+
+                <div class="form-group">
+                    <label for="poidsProduit">Poids (kg)</label>
+                    <input type="number" id="poidsProduit" placeholder="Ex: 50" min="1">
+                </div>
+
+                <div class="form-group" id="niveauDangerGroup" style="display: none;">
+                    <label for="niveauDanger">Niveau de Danger (1-10)</label>
+                    <input type="number" id="niveauDanger" placeholder="Ex: 4" min="1" max="9">
+                </div>
+
+                <button class="btn" onclick="creerProduit()">Créer Produit</button>
+            </div>
+
+            <!-- Section Liste des Produits -->
+            <div class="section">
+                <h2>📋 Produits Disponibles</h2>
+                <div id="listeProduits">
+                    <p style="color: #7f8c8d; text-align: center; padding: 20px;">Aucun produit créé</p>
+                </div>
+            </div>
+
+            <!-- Section Cargaisons -->
+            <div class="cargaison-section">
+                <div class="cargaison-card cargaison-aerienne">
+                    <div class="cargaison-header">
+                        <span class="cargaison-icon"></span>
+                        <span class="cargaison-title">Cargaison Aérienne</span>
+                    </div>
+                    <div class="cargaison-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="aerienne-produits">0</div>
+                            <div class="stat-label">Produits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="aerienne-montant">0 F</div>
+                            <div class="stat-label">Montant Total</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="ouvrirModalAjout('aerienne')">Ajouter Produit</button>
+                    <div id="aerienne-liste" style="margin-top: 15px;"></div>
+                </div>
+
+                <div class="cargaison-card cargaison-maritime">
+                    <div class="cargaison-header">
+                        <span class="cargaison-icon"></span>
+                        <span class="cargaison-title">Cargaison Maritime</span>
+                    </div>
+                    <div class="cargaison-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="maritime-produits">0</div>
+                            <div class="stat-label">Produits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="maritime-montant">0 F</div>
+                            <div class="stat-label">Montant Total</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="ouvrirModalAjout('maritime')">Ajouter Produit</button>
+                    <div id="maritime-liste" style="margin-top: 15px;"></div>
+                </div>
+
+                <div class="cargaison-card cargaison-routiere">
+                    <div class="cargaison-header">
+                        <span class="cargaison-icon"></span>
+                        <span class="cargaison-title">Cargaison Routière</span>
+                    </div>
+                    <div class="cargaison-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="routiere-produits">0</div>
+                            <div class="stat-label">Produits</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="routiere-montant">0 F</div>
+                            <div class="stat-label">Montant Total</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="ouvrirModalAjout('routiere')">Ajouter Produit</button>
+                    <div id="routiere-liste" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+
+            <!-- Section Log -->
+            <div class="log-section">
+                <h2 style="color: white; margin-bottom: 20px;"> Journal des Opérations</h2>
+                <div id="logContainer">
+                    <div class="log-entry log-info">Système initialisé - GP du Monde</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour ajouter des produits aux cargaisons -->
+    <div id="modalAjout" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fermerModal()">&times;</span>
+            <h2 id="modalTitle">Ajouter un produit à la cargaison</h2>
+            <div class="form-group">
+                <label for="produitSelect">Sélectionner un produit</label>
+                <select id="produitSelect">
+                    <option value="">-- Choisir un produit --</option>
+                </select>
+            </div>
+            <button class="btn btn-success" onclick="ajouterProduitCargaison()">Ajouter à la Cargaison</button>
+        </div>
+    </div>
+
+    <script>
+        // Classes du modèle
+        class Produit {
+            constructor(nom, poids) {
+                this.nom = nom;
+                this.poids = poids;
+            }
+
+            calculerPrix() {
+                return this.poids * 1000; // Prix de base : 1000 F par kg
+            }
+
+            info() {
+                return `${this.nom} - ${this.poids}kg - ${this.calculerPrix()} F`;
+            }
+        }
+
+        class Alimentaire extends Produit {
+            constructor(nom, poids) {
+                super(nom, poids);
+                this.type = "Alimentaire";
+            }
+        }
+
+        class Chimique extends Produit {
+            constructor(nom, poids, niveauDanger) {
+                super(nom, poids);
+                this.type = "Chimique";
+                this.niveauDanger = niveauDanger;
+            }
+
+            calculerPrix() {
+                return super.calculerPrix() * (1 + this.niveauDanger * 0.1);
+            }
+
+            info() {
+                return `${this.nom} - ${this.poids}kg - Danger: ${this.niveauDanger} - ${this.calculerPrix()} F`;
+            }
+        }
+
+        class Fragile extends Produit {
+            constructor(nom, poids) {
+                super(nom, poids);
+                this.type = "Fragile";
+            }
+
+            calculerPrix() {
+                return super.calculerPrix() * 1.25;
+            }
+        }
+
+        class Incassable extends Produit {
+            constructor(nom, poids) {
+                super(nom, poids);
+                this.type = "Incassable";
+            }
+        }
+
+        class Cargaison {
+            constructor(distance) {
+                this.produits = [];
+                this.distance = distance;
+                this.capaciteMax = 10;
+            }
+
+            ajouterProduit(produit) {
+                if (this.produits.length >= this.capaciteMax) {
+                    throw new Error(`Capacité maximale atteinte (${this.capaciteMax} produits)`);
+                }
+                this.produits.push(produit);
+            }
+
+            nbProduit() {
+                return this.produits.length;
+            }
+
+            sommeTotale() {
+                return this.produits.reduce((total, produit) => total + produit.calculerPrix(), 0);
+            }
+
+            getDistance() {
+                return this.distance;
+            }
+        }
+
+        class Aerienne extends Cargaison {
+            constructor(distance) {
+                super(distance);
+                this.type = "Aérienne";
+            }
+        }
+
+        class Maritime extends Cargaison {
+            constructor(distance) {
+                super(distance);
+                this.type = "Maritime";
+            }
+
+            ajouterProduit(produit) {
+                if (produit.type === "Fragile") {
+                    throw new Error("Les produits fragiles ne peuvent pas être transportés par voie maritime");
+                }
+                super.ajouterProduit(produit);
+            }
+        }
+
+        class Routiere extends Cargaison {
+            constructor(distance) {
+                super(distance);
+                this.type = "Routière";
+            }
+        }
+
+        // Variables globales
+        let produits = [];
+        let cargaisons = {
+            aerienne: new Aerienne(500),
+            maritime: new Maritime(500),
+            routiere: new Routiere(500)
+        };
+        let cargaisonSelectionnee = null;
+
+        // Gestion de l'interface
+        document.getElementById('typeProduit').addEventListener('change', function() {
+            const niveauDangerGroup = document.getElementById('niveauDangerGroup');
+            if (this.value === 'chimique') {
+                niveauDangerGroup.style.display = 'block';
+            } else {
+                niveauDangerGroup.style.display = 'none';
+            }
+        });
+
+        function creerProduit() {
+            const type = document.getElementById('typeProduit').value;
+            const nom = document.getElementById('nomProduit').value.trim();
+            const poids = parseInt(document.getElementById('poidsProduit').value);
+            const niveauDanger = parseInt(document.getElementById('niveauDanger').value);
+
+            if (!nom || !poids || poids <= 0) {
+                ajouterLog("Erreur : Nom et poids obligatoires", "error");
+                return;
+            }
+
+            if (type === 'chimique' && (!niveauDanger || niveauDanger < 1 || niveauDanger > 9)) {
+                ajouterLog("Erreur : Niveau de danger requis (1-9) pour les produits chimiques", "error");
+                return;
+            }
+
+            let produit;
+            switch (type) {
+                case 'alimentaire':
+                    produit = new Alimentaire(nom, poids);
+                    break;
+                case 'chimique':
+                    produit = new Chimique(nom, poids, niveauDanger);
+                    break;
+                case 'fragile':
+                    produit = new Fragile(nom, poids);
+                    break;
+                case 'incassable':
+                    produit = new Incassable(nom, poids);
+                    break;
+            }
+
+            produit.id = Date.now(); // ID unique
+            produits.push(produit);
+            
+            ajouterLog(`Produit créé : ${produit.info()}`, "success");
+            mettreAJourListeProduits();
+            
+            // Vider le formulaire
+            document.getElementById('nomProduit').value = '';
+            document.getElementById('poidsProduit').value = '';
+            document.getElementById('niveauDanger').value = '';
+        }
+
+        function mettreAJourListeProduits() {
+            const container = document.getElementById('listeProduits');
+            
+            if (produits.length === 0) {
+                container.innerHTML = '<p style="color: #7f8c8d; text-align: center; padding: 20px;">Aucun produit créé</p>';
+                return;
+            }
+
+            container.innerHTML = produits.map(produit => `
+                <div class="produit-item">
+                    <div class="produit-info">
+                        <div class="produit-nom">${produit.nom}</div>
+                        <div class="produit-details">
+                            Type: ${produit.type} | Poids: ${produit.poids}kg | Prix: ${Math.round(produit.calculerPrix())} F
+                            ${produit.niveauDanger ? ` | Danger: ${produit.niveauDanger}` : ''}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="supprimerProduit(${produit.id})" style="padding: 8px 15px; font-size: 14px;">Supprimer</button>
+                </div>
+            `).join('');
+        }
+
+        function supprimerProduit(id) {
+            produits = produits.filter(p => p.id !== id);
+            ajouterLog("Produit supprimé", "info");
+            mettreAJourListeProduits();
+        }
+
+        function ouvrirModalAjout(typeCargaison) {
+            cargaisonSelectionnee = typeCargaison;
+            document.getElementById('modalTitle').textContent = `Ajouter un produit à la cargaison ${typeCargaison}`;
+            
+            const select = document.getElementById('produitSelect');
+            select.innerHTML = '<option value="">-- Choisir un produit --</option>';
+            
+            produits.forEach(produit => {
+                select.innerHTML += `<option value="${produit.id}">${produit.nom} (${produit.type})</option>`;
+            });
+            
+            document.getElementById('modalAjout').style.display = 'block';
+        }
+
+        function fermerModal() {
+            document.getElementById('modalAjout').style.display = 'none';
+            cargaisonSelectionnee = null;
+        }
+
+        function ajouterProduitCargaison() {
+            const produitId = document.getElementById('produitSelect').value;
+            
+            if (!produitId || !cargaisonSelectionnee) {
+                ajouterLog("Erreur : Sélectionnez un produit", "error");
+                return;
+            }
+
+            const produit = produits.find(p => p.id == produitId);
+            const cargaison = cargaisons[cargaisonSelectionnee];
+
+            try {
+                cargaison.ajouterProduit(produit);
+                ajouterLog(`Produit "${produit.nom}" ajouté à la cargaison ${cargaisonSelectionnee}`, "success");
+                mettreAJourCargaison(cargaisonSelectionnee);
+                fermerModal();
+            } catch (error) {
+                ajouterLog(`Erreur : ${error.message}`, "error");
+            }
+        }
+
+        function mettreAJourCargaison(type) {
+            const cargaison = cargaisons[type];
+            
+            document.getElementById(`${type}-produits`).textContent = cargaison.nbProduit();
+            document.getElementById(`${type}-montant`).textContent = `${Math.round(cargaison.sommeTotale())} F`;
+            
+            const listeContainer = document.getElementById(`${type}-liste`);
+            if (cargaison.produits.length > 0) {
+                listeContainer.innerHTML = cargaison.produits.map(produit => `
+                    <div style="background: #f8f9fa; padding: 10px; margin: 5px 0; border-radius: 5px; font-size: 0.9em;">
+                        ${produit.nom} (${produit.type}) - ${Math.round(produit.calculerPrix())} F
+                    </div>
+                `).join('');
+            } else {
+                listeContainer.innerHTML = '';
+            }
+        }
+
+        // Fermer le modal en cliquant à l'extérieur
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalAjout');
+            if (event.target === modal) {
+                fermerModal();
+            }
+        }
+
+        // Initialisation avec des données de test
+        function initialiserDonneesTest() {
+            // Créer quelques produits de test
+            const pommes = new Alimentaire("Pommes Bio", 50);
+            pommes.id = Date.now() + 1;
+            
+            const acide = new Chimique("Acide Sulfurique", 25, 4);
+            acide.id = Date.now() + 2;
+            
+            const verres = new Fragile("Verres en Cristal", 15);
+            verres.id = Date.now() + 3;
+            
+            const machines = new Incassable("Machines Industrielles", 200);
+            machines.id = Date.now() + 4;
+
+            produits = [pommes, acide, verres, machines];
+            
+            ajouterLog("Données de test initialisées", "info");
+            mettreAJourListeProduits();
+        }
+
+        // Initialiser l'application
+        document.addEventListener('DOMContentLoaded', function() {
+            initialiserDonneesTest();
+        });
+    </script>
+</body>
+</html>
