@@ -1,9 +1,9 @@
-import { Cargaison } from "./Cargaison";
-import { Produit } from "./Produit";
-import { Fragile} from "./Fragile";
-import { Alimentaire } from "./Alimentaire";
-import {Chimique  } from "./Chimique";
-import { Incassable } from "./Incassable";
+import { Cargaison } from "./Cargaison.js";
+import { Produit } from "./Produit.js";
+import { Fragile} from "./Fragile.js";
+import { Alimentaire } from "./Alimentaire.js";
+import {Chimique  } from "./Chimique.js";
+import { Incassable } from "./Incassable.js";
 
 export class Maritime extends Cargaison
 {

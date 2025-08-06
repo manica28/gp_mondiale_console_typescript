@@ -1,8 +1,8 @@
-import { Cargaison } from "./Cargaison";
-import { Produit } from "./Produit";
-import { Materiel } from "./Materiel";
-import { Chimique } from "./Chimique";
-import { Alimentaire } from "./Alimentaire";
+import { Cargaison } from "./Cargaison.js";
+import { Produit } from "./Produit.js";
+import { Materiel } from "./Materiel.js";
+import { Chimique } from "./Chimique.js";
+import { Alimentaire } from "./Alimentaire.js";
 
 export class Routiere extends Cargaison
 {

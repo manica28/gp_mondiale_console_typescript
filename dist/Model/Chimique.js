@@ -1,8 +1,6 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Chimique = void 0;
-const Produit_1 = require("./Produit");
-class Chimique extends Produit_1.Produit {
+import { Produit } from "./Produit.js";
+export class Chimique extends Produit {
+    degreToxicite;
     constructor(libelle, poids, degreToxicite) {
         super(libelle, poids);
         this.degreToxicite = degreToxicite;
@@ -23,4 +21,3 @@ class Chimique extends Produit_1.Produit {
         console.log(`   - Degré de toxicité: ${this.degreToxicite}/10`);
     }
 }
-exports.Chimique = Chimique;

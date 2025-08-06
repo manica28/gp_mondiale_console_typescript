@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Incassable = void 0;
-const Materiel_1 = require("./Materiel");
-class Incassable extends Materiel_1.Materiel {
+import { Materiel } from "./Materiel.js";
+export class Incassable extends Materiel {
     constructor(libelle, poids) {
         super(libelle, poids); // // Appel au constructeur de la classe parente Materiel
     }
@@ -13,4 +10,3 @@ class Incassable extends Materiel_1.Materiel {
         console.log(`   - Type: Fragile (ne peut pas être transporté par voie maritime)`);
     }
 }
-exports.Incassable = Incassable;

@@ -1,11 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Aerienne = void 0;
-const Cargaison_1 = require("./Cargaison");
-const Alimentaire_1 = require("./Alimentaire");
-const Chimique_1 = require("./Chimique");
-const Materiel_1 = require("./Materiel");
-class Aerienne extends Cargaison_1.Cargaison {
+import { Cargaison } from "./Cargaison.js";
+import { Alimentaire } from "./Alimentaire.js";
+import { Chimique } from "./Chimique.js";
+import { Materiel } from "./Materiel.js";
+export class Aerienne extends Cargaison {
     constructor(distance) {
         super(distance);
     }
@@ -15,19 +12,19 @@ class Aerienne extends Cargaison_1.Cargaison {
     calculerFrais(produit) {
         let prixparkm = 0;
         let frais = 5000;
-        if (produit instanceof Alimentaire_1.Alimentaire) {
+        if (produit instanceof Alimentaire) {
             prixparkm = 300;
         }
-        else if (produit instanceof Chimique_1.Chimique) {
+        else if (produit instanceof Chimique) {
             prixparkm = 0;
         }
-        else if (produit instanceof Materiel_1.Materiel) {
+        else if (produit instanceof Materiel) {
             prixparkm = 1000;
         }
         return produit.getPoids() * this.getDistance() * prixparkm + frais;
     }
     ajouterProduit(produit) {
-        if (this.nbProduit.length >= Cargaison_1.Cargaison.max_produit) {
+        if (this.nbProduit.length >= Cargaison.max_produit) {
             console.log("Cargaion pleine ! Impossoible d'ajouter plus de produits");
             return;
         }
@@ -50,4 +47,3 @@ class Aerienne extends Cargaison_1.Cargaison {
         return this.produits.length;
     }
 }
-exports.Aerienne = Aerienne;

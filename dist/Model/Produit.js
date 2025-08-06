@@ -1,7 +1,6 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Produit = void 0;
-class Produit {
+export class Produit {
+    libelle;
+    poids;
     constructor(libelle, poids) {
         this.libelle = libelle;
         this.poids = poids;
@@ -11,4 +10,3 @@ class Produit {
     setLibelle(libelle) { this.libelle = libelle; }
     setPoids(poids) { this.poids = poids; }
 }
-exports.Produit = Produit;

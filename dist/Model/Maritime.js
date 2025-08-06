@@ -1,36 +1,33 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Maritime = void 0;
-const Cargaison_1 = require("./Cargaison");
-const Fragile_1 = require("./Fragile");
-const Alimentaire_1 = require("./Alimentaire");
-const Chimique_1 = require("./Chimique");
-const Incassable_1 = require("./Incassable");
-class Maritime extends Cargaison_1.Cargaison {
+import { Cargaison } from "./Cargaison.js";
+import { Fragile } from "./Fragile.js";
+import { Alimentaire } from "./Alimentaire.js";
+import { Chimique } from "./Chimique.js";
+import { Incassable } from "./Incassable.js";
+export class Maritime extends Cargaison {
     constructor(distance) {
         super(distance);
     }
     peutAjouterProduit(produit) {
-        return !(produit instanceof Fragile_1.Fragile);
+        return !(produit instanceof Fragile);
     }
     calculerFrais(produit) {
         let tarifParKgKm = 0;
         let fraisFixe = 0;
-        if (produit instanceof Alimentaire_1.Alimentaire) {
+        if (produit instanceof Alimentaire) {
             fraisFixe = 5000;
             tarifParKgKm = 90;
         }
-        else if (produit instanceof Chimique_1.Chimique) {
+        else if (produit instanceof Chimique) {
             tarifParKgKm = 500;
         }
-        else if (produit instanceof Incassable_1.Incassable) //   "Si l’objet produit est une instance de la classe Incassable, alors applique un tarif de 400F/kg/km."
+        else if (produit instanceof Incassable) //   "Si l’objet produit est une instance de la classe Incassable, alors applique un tarif de 400F/kg/km."
          {
             tarifParKgKm = 400;
         }
         return produit.getPoids() * this.getDistance() * tarifParKgKm + fraisFixe;
     }
     ajouterProduit(produit) {
-        if (this.nbProduit.length >= Cargaison_1.Cargaison.max_produit) {
+        if (this.nbProduit.length >= Cargaison.max_produit) {
             console.log("Cargaion pleine ! Impossoible d'ajouter plus de produits");
             return;
         }
@@ -53,4 +50,3 @@ class Maritime extends Cargaison_1.Cargaison {
         return this.produits.length;
     }
 }
-exports.Maritime = Maritime;

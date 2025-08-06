@@ -1,9 +1,8 @@
-*<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.tailwindcss.com"></script>
     <title>GP du Monde - Gestion des Cargaisons</title>
     <style>
         * {
@@ -11,6 +10,7 @@
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             min-height: 100vh;
             padding: 20px;
@@ -19,14 +19,15 @@
         .container {
             max-width: 1400px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
+            background: orange;
+            border: 2px solid  red;
             border-radius: 20px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             overflow: hidden;
         }
 
         .header {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
+            background: orange;
             color: white;
             padding: 30px;
             text-align: center;
@@ -83,6 +84,7 @@
             border: 2px solid #ecf0f1;
             border-radius: 8px;
             font-size: 16px;
+            transition: border-color 0.3s ease;
         }
 
         .form-group input:focus, .form-group select:focus {
@@ -105,15 +107,13 @@
         }
 
         .btn:hover {
+            background: #3498db;
+            transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(52, 152, 219, 0.3);
         }
 
         .btn-success {
             background: linear-gradient(135deg, #27ae60, #2ecc71);
-        }
-
-        .btn-warning {
-            background: linear-gradient(135deg, #f39c12, #e67e22);
         }
 
         .btn-danger {
@@ -132,6 +132,7 @@
         }
 
         .produit-item:hover {
+            transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
@@ -143,6 +144,7 @@
             font-weight: 600;
             color: #2c3e50;
             margin-bottom: 5px;
+            font-size: 1.1em;
         }
 
         .produit-details {
@@ -153,7 +155,7 @@
         .cargaison-section {
             grid-column: 1 / -1;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 20px;
         }
 
@@ -163,7 +165,6 @@
             padding: 25px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             border-left: 5px solid #3498db;
-            transition: all 0.3s ease;
         }
 
         .cargaison-card:hover {
@@ -200,6 +201,14 @@
             color: #2c3e50;
         }
 
+        .cargaison-distance {
+            margin-bottom: 15px;
+        }
+
+        .cargaison-distance input {
+            max-width: 150px;
+        }
+
         .cargaison-stats {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -226,6 +235,27 @@
             margin-top: 5px;
         }
 
+        .produit-cargaison {
+            background: #f1f2f6;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .produits-list {
+            margin-top: 20px;
+        }
+
+        .produits-list h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
         .log-section {
             grid-column: 1 / -1;
             background: #2c3e50;
@@ -240,6 +270,8 @@
             margin-bottom: 8px;
             padding: 5px 0;
             border-bottom: 1px solid #34495e;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
         }
 
         .log-success {
@@ -248,6 +280,10 @@
 
         .log-error {
             color: #e74c3c;
+        }
+
+        .log-info {
+            color: #3498db;
         }
 
         .modal {
@@ -283,6 +319,13 @@
             color: #000;
         }
 
+        .empty-message {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 20px;
+            font-style: italic;
+        }
+
         @media (max-width: 768px) {
             .main-content {
                 grid-template-columns: 1fr;
@@ -303,14 +346,14 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Bienvenu sur votre espace GP du Monde</h1>
+            <h1>BIENVENU SUR VOTRE ESPACE GP MONDIAL</h1>
             <p>Système de Gestion des Cargaisons</p>
         </div>
 
         <div class="main-content">
             <!-- Section Création de Produits -->
             <div class="section">
-                <h2>Création de Produits</h2>
+                <h2>"Création de Produits</h2>
                 <div class="form-group">
                     <label for="typeProduit">Type de Produit</label>
                     <select id="typeProduit">
@@ -322,8 +365,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="nomProduit">Nom du Produit</label>
-                    <input type="text" id="nomProduit" placeholder="Ex: Pommes Bio">
+                    <label for="libelleProduit">Libellé du Produit</label>
+                    <input type="text" id="libelleProduit" placeholder="Ex: Pommes Bio">
                 </div>
 
                 <div class="form-group">
@@ -331,9 +374,9 @@
                     <input type="number" id="poidsProduit" placeholder="Ex: 50" min="1">
                 </div>
 
-                <div class="form-group" id="niveauDangerGroup" style="display: none;">
-                    <label for="niveauDanger">Niveau de Danger (1-10)</label>
-                    <input type="number" id="niveauDanger" placeholder="Ex: 4" min="1" max="9">
+                <div class="form-group" id="degreToxiciteGroup" style="display: none;">
+                    <label for="degreToxicite">Degré de Toxicité (1-10)</label>
+                    <input type="number" id="degreToxicite" placeholder="Ex: 4" min="1" max="10">
                 </div>
 
                 <button class="btn" onclick="creerProduit()">Créer Produit</button>
@@ -341,392 +384,123 @@
 
             <!-- Section Liste des Produits -->
             <div class="section">
-                <h2>📋 Produits Disponibles</h2>
+                <h2>Liste des Produits Disponibles</h2>
                 <div id="listeProduits">
-                    <p style="color: #7f8c8d; text-align: center; padding: 20px;">Aucun produit créé</p>
+                    <div class="empty-message">Aucun produit créé</div>
                 </div>
             </div>
 
-            <!-- Section Cargaisons -->
+            <!-- Section Ajouter à Cargaison -->
+            <div class="section" style="grid-column: 1 / -1;">
+                <h2> Ajouter à une Cargaison</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; align-items: end;">
+                    <div class="form-group">
+                        <label for="produitSelect">Sélectionner un produit</label>
+                        <select id="produitSelect">
+                            <option value="">-- Choisir un produit --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cargaisonSelect">Type de cargaison</label>
+                        <select id="cargaisonSelect">
+                            <option value="">-- Choisir une cargaison --</option>
+                            <option value="aerienne">Aérienne (500 km)</option>
+                            <option value="maritime">Maritime (12000 km)</option>
+                            <option value="routiere">Routière (9000 km)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="ajouterDansCargaison()">Ajouter à la Cargaison</button>
+                </div>
+            </div>
+
+            <!-- Section Affichage des Cargaisons -->
             <div class="cargaison-section">
+                <!-- Cargaison Aérienne -->
                 <div class="cargaison-card cargaison-aerienne">
                     <div class="cargaison-header">
-                        <span class="cargaison-icon"></span>
-                        <span class="cargaison-title">Cargaison Aérienne</span>
+                        <div class="cargaison-icon">✈️</div>
+                        <div class="cargaison-title">Cargaison Aérienne</div>
                     </div>
-                    <div class="cargaison-stats">
+                    <div class="cargaison-distance">
+                        <strong>Distance:</strong> 500 km
+                    </div>
+                    <div class="cargaison-stats" id="stats-aerienne">
                         <div class="stat-item">
-                            <div class="stat-value" id="aerienne-produits">0</div>
+                            <div class="stat-value">0</div>
                             <div class="stat-label">Produits</div>
                         </div>
                         <div class="stat-item">
-                            <div class="stat-value" id="aerienne-montant">0 F</div>
-                            <div class="stat-label">Montant Total</div>
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">FCFA</div>
                         </div>
                     </div>
-                    <button class="btn btn-success" onclick="ouvrirModalAjout('aerienne')">Ajouter Produit</button>
-                    <div id="aerienne-liste" style="margin-top: 15px;"></div>
+                    <div class="produits-list">
+                        <h4>Produits chargés:</h4>
+                        <div id="produits-aerienne">
+                            <div class="empty-message">Aucun produit dans cette cargaison</div>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Cargaison Maritime -->
                 <div class="cargaison-card cargaison-maritime">
                     <div class="cargaison-header">
-                        <span class="cargaison-icon"></span>
-                        <span class="cargaison-title">Cargaison Maritime</span>
+                        <div class="cargaison-icon">🚢</div>
+                        <div class="cargaison-title">Cargaison Maritime</div>
                     </div>
-                    <div class="cargaison-stats">
+                    <div class="cargaison-distance">
+                        <strong>Distance:</strong> 12000 km
+                    </div>
+                    <div class="cargaison-stats" id="stats-maritime">
                         <div class="stat-item">
-                            <div class="stat-value" id="maritime-produits">0</div>
+                            <div class="stat-value">0</div>
                             <div class="stat-label">Produits</div>
                         </div>
                         <div class="stat-item">
-                            <div class="stat-value" id="maritime-montant">0 F</div>
-                            <div class="stat-label">Montant Total</div>
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">FCFA</div>
                         </div>
                     </div>
-                    <button class="btn btn-success" onclick="ouvrirModalAjout('maritime')">Ajouter Produit</button>
-                    <div id="maritime-liste" style="margin-top: 15px;"></div>
+                    <div class="produits-list">
+                        <h4>Produits chargés:</h4>
+                        <div id="produits-maritime">
+                            <div class="empty-message">Aucun produit dans cette cargaison</div>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Cargaison Routière -->
                 <div class="cargaison-card cargaison-routiere">
                     <div class="cargaison-header">
-                        <span class="cargaison-icon"></span>
-                        <span class="cargaison-title">Cargaison Routière</span>
+                        <div class="cargaison-icon">🚛</div>
+                        <div class="cargaison-title">Cargaison Routière</div>
                     </div>
-                    <div class="cargaison-stats">
+                    <div class="cargaison-distance">
+                        <strong>Distance:</strong> 9000 km
+                    </div>
+                    <div class="cargaison-stats" id="stats-routiere">
                         <div class="stat-item">
-                            <div class="stat-value" id="routiere-produits">0</div>
+                            <div class="stat-value">0</div>
                             <div class="stat-label">Produits</div>
                         </div>
                         <div class="stat-item">
-                            <div class="stat-value" id="routiere-montant">0 F</div>
-                            <div class="stat-label">Montant Total</div>
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">FCFA</div>
                         </div>
                     </div>
-                    <button class="btn btn-success" onclick="ouvrirModalAjout('routiere')">Ajouter Produit</button>
-                    <div id="routiere-liste" style="margin-top: 15px;"></div>
-                </div>
-            </div>
-
-            <!-- Section Log -->
-            <div class="log-section">
-                <h2 style="color: white; margin-bottom: 20px;"> Journal des Opérations</h2>
-                <div id="logContainer">
-                    <div class="log-entry log-info">Système initialisé - GP du Monde</div>
+                    <div class="produits-list">
+                        <h4>Produits chargés:</h4>
+                        <div id="produits-routiere">
+                            <div class="empty-message">Aucun produit dans cette cargaison</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal pour ajouter des produits aux cargaisons -->
-    <div id="modalAjout" class="modal">
-        <div class="modal-content">
-            <span class="close" onclick="fermerModal()">&times;</span>
-            <h2 id="modalTitle">Ajouter un produit à la cargaison</h2>
-            <div class="form-group">
-                <label for="produitSelect">Sélectionner un produit</label>
-                <select id="produitSelect">
-                    <option value="">-- Choisir un produit --</option>
-                </select>
-            </div>
-            <button class="btn btn-success" onclick="ajouterProduitCargaison()">Ajouter à la Cargaison</button>
-        </div>
-    </div>
-
-    <script>
-        // Classes du modèle
-        class Produit {
-            constructor(nom, poids) {
-                this.nom = nom;
-                this.poids = poids;
-            }
-
-            calculerPrix() {
-                return this.poids * 1000; // Prix de base : 1000 F par kg
-            }
-
-            info() {
-                return `${this.nom} - ${this.poids}kg - ${this.calculerPrix()} F`;
-            }
-        }
-
-        class Alimentaire extends Produit {
-            constructor(nom, poids) {
-                super(nom, poids);
-                this.type = "Alimentaire";
-            }
-        }
-
-        class Chimique extends Produit {
-            constructor(nom, poids, niveauDanger) {
-                super(nom, poids);
-                this.type = "Chimique";
-                this.niveauDanger = niveauDanger;
-            }
-
-            calculerPrix() {
-                return super.calculerPrix() * (1 + this.niveauDanger * 0.1);
-            }
-
-            info() {
-                return `${this.nom} - ${this.poids}kg - Danger: ${this.niveauDanger} - ${this.calculerPrix()} F`;
-            }
-        }
-
-        class Fragile extends Produit {
-            constructor(nom, poids) {
-                super(nom, poids);
-                this.type = "Fragile";
-            }
-
-            calculerPrix() {
-                return super.calculerPrix() * 1.25;
-            }
-        }
-
-        class Incassable extends Produit {
-            constructor(nom, poids) {
-                super(nom, poids);
-                this.type = "Incassable";
-            }
-        }
-
-        class Cargaison {
-            constructor(distance) {
-                this.produits = [];
-                this.distance = distance;
-                this.capaciteMax = 10;
-            }
-
-            ajouterProduit(produit) {
-                if (this.produits.length >= this.capaciteMax) {
-                    throw new Error(`Capacité maximale atteinte (${this.capaciteMax} produits)`);
-                }
-                this.produits.push(produit);
-            }
-
-            nbProduit() {
-                return this.produits.length;
-            }
-
-            sommeTotale() {
-                return this.produits.reduce((total, produit) => total + produit.calculerPrix(), 0);
-            }
-
-            getDistance() {
-                return this.distance;
-            }
-        }
-
-        class Aerienne extends Cargaison {
-            constructor(distance) {
-                super(distance);
-                this.type = "Aérienne";
-            }
-        }
-
-        class Maritime extends Cargaison {
-            constructor(distance) {
-                super(distance);
-                this.type = "Maritime";
-            }
-
-            ajouterProduit(produit) {
-                if (produit.type === "Fragile") {
-                    throw new Error("Les produits fragiles ne peuvent pas être transportés par voie maritime");
-                }
-                super.ajouterProduit(produit);
-            }
-        }
-
-        class Routiere extends Cargaison {
-            constructor(distance) {
-                super(distance);
-                this.type = "Routière";
-            }
-        }
-
-        // Variables globales
-        let produits = [];
-        let cargaisons = {
-            aerienne: new Aerienne(500),
-            maritime: new Maritime(500),
-            routiere: new Routiere(500)
-        };
-        let cargaisonSelectionnee = null;
-
-        // Gestion de l'interface
-        document.getElementById('typeProduit').addEventListener('change', function() {
-            const niveauDangerGroup = document.getElementById('niveauDangerGroup');
-            if (this.value === 'chimique') {
-                niveauDangerGroup.style.display = 'block';
-            } else {
-                niveauDangerGroup.style.display = 'none';
-            }
-        });
-
-        function creerProduit() {
-            const type = document.getElementById('typeProduit').value;
-            const nom = document.getElementById('nomProduit').value.trim();
-            const poids = parseInt(document.getElementById('poidsProduit').value);
-            const niveauDanger = parseInt(document.getElementById('niveauDanger').value);
-
-            if (!nom || !poids || poids <= 0) {
-                ajouterLog("Erreur : Nom et poids obligatoires", "error");
-                return;
-            }
-
-            if (type === 'chimique' && (!niveauDanger || niveauDanger < 1 || niveauDanger > 9)) {
-                ajouterLog("Erreur : Niveau de danger requis (1-9) pour les produits chimiques", "error");
-                return;
-            }
-
-            let produit;
-            switch (type) {
-                case 'alimentaire':
-                    produit = new Alimentaire(nom, poids);
-                    break;
-                case 'chimique':
-                    produit = new Chimique(nom, poids, niveauDanger);
-                    break;
-                case 'fragile':
-                    produit = new Fragile(nom, poids);
-                    break;
-                case 'incassable':
-                    produit = new Incassable(nom, poids);
-                    break;
-            }
-
-            produit.id = Date.now(); // ID unique
-            produits.push(produit);
-            
-            ajouterLog(`Produit créé : ${produit.info()}`, "success");
-            mettreAJourListeProduits();
-            
-            // Vider le formulaire
-            document.getElementById('nomProduit').value = '';
-            document.getElementById('poidsProduit').value = '';
-            document.getElementById('niveauDanger').value = '';
-        }
-
-        function mettreAJourListeProduits() {
-            const container = document.getElementById('listeProduits');
-            
-            if (produits.length === 0) {
-                container.innerHTML = '<p style="color: #7f8c8d; text-align: center; padding: 20px;">Aucun produit créé</p>';
-                return;
-            }
-
-            container.innerHTML = produits.map(produit => `
-                <div class="produit-item">
-                    <div class="produit-info">
-                        <div class="produit-nom">${produit.nom}</div>
-                        <div class="produit-details">
-                            Type: ${produit.type} | Poids: ${produit.poids}kg | Prix: ${Math.round(produit.calculerPrix())} F
-                            ${produit.niveauDanger ? ` | Danger: ${produit.niveauDanger}` : ''}
-                        </div>
-                    </div>
-                    <button class="btn btn-danger" onclick="supprimerProduit(${produit.id})" style="padding: 8px 15px; font-size: 14px;">Supprimer</button>
-                </div>
-            `).join('');
-        }
-
-        function supprimerProduit(id) {
-            produits = produits.filter(p => p.id !== id);
-            ajouterLog("Produit supprimé", "info");
-            mettreAJourListeProduits();
-        }
-
-        function ouvrirModalAjout(typeCargaison) {
-            cargaisonSelectionnee = typeCargaison;
-            document.getElementById('modalTitle').textContent = `Ajouter un produit à la cargaison ${typeCargaison}`;
-            
-            const select = document.getElementById('produitSelect');
-            select.innerHTML = '<option value="">-- Choisir un produit --</option>';
-            
-            produits.forEach(produit => {
-                select.innerHTML += `<option value="${produit.id}">${produit.nom} (${produit.type})</option>`;
-            });
-            
-            document.getElementById('modalAjout').style.display = 'block';
-        }
-
-        function fermerModal() {
-            document.getElementById('modalAjout').style.display = 'none';
-            cargaisonSelectionnee = null;
-        }
-
-        function ajouterProduitCargaison() {
-            const produitId = document.getElementById('produitSelect').value;
-            
-            if (!produitId || !cargaisonSelectionnee) {
-                ajouterLog("Erreur : Sélectionnez un produit", "error");
-                return;
-            }
-
-            const produit = produits.find(p => p.id == produitId);
-            const cargaison = cargaisons[cargaisonSelectionnee];
-
-            try {
-                cargaison.ajouterProduit(produit);
-                ajouterLog(`Produit "${produit.nom}" ajouté à la cargaison ${cargaisonSelectionnee}`, "success");
-                mettreAJourCargaison(cargaisonSelectionnee);
-                fermerModal();
-            } catch (error) {
-                ajouterLog(`Erreur : ${error.message}`, "error");
-            }
-        }
-
-        function mettreAJourCargaison(type) {
-            const cargaison = cargaisons[type];
-            
-            document.getElementById(`${type}-produits`).textContent = cargaison.nbProduit();
-            document.getElementById(`${type}-montant`).textContent = `${Math.round(cargaison.sommeTotale())} F`;
-            
-            const listeContainer = document.getElementById(`${type}-liste`);
-            if (cargaison.produits.length > 0) {
-                listeContainer.innerHTML = cargaison.produits.map(produit => `
-                    <div style="background: #f8f9fa; padding: 10px; margin: 5px 0; border-radius: 5px; font-size: 0.9em;">
-                        ${produit.nom} (${produit.type}) - ${Math.round(produit.calculerPrix())} F
-                    </div>
-                `).join('');
-            } else {
-                listeContainer.innerHTML = '';
-            }
-        }
-
-        // Fermer le modal en cliquant à l'extérieur
-        window.onclick = function(event) {
-            const modal = document.getElementById('modalAjout');
-            if (event.target === modal) {
-                fermerModal();
-            }
-        }
-
-        // Initialisation avec des données de test
-        function initialiserDonneesTest() {
-            // Créer quelques produits de test
-            const pommes = new Alimentaire("Pommes Bio", 50);
-            pommes.id = Date.now() + 1;
-            
-            const acide = new Chimique("Acide Sulfurique", 25, 4);
-            acide.id = Date.now() + 2;
-            
-            const verres = new Fragile("Verres en Cristal", 15);
-            verres.id = Date.now() + 3;
-            
-            const machines = new Incassable("Machines Industrielles", 200);
-            machines.id = Date.now() + 4;
-
-            produits = [pommes, acide, verres, machines];
-            
-            ajouterLog("Données de test initialisées", "info");
-            mettreAJourListeProduits();
-        }
-
-        // Initialiser l'application
-        document.addEventListener('DOMContentLoaded', function() {
-            initialiserDonneesTest();
-        });
-    </script>
+    <script type="module" src="./dist/interfaceweb.js"></script>
 </body>
 </html>
